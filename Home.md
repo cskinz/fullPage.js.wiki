@@ -1,5 +1,60 @@
-配置
-1、选项
+实现方法：
+
+1.插入jquery.fullPage.css;
+
+2.插入jquery.js;
+
+3.插入jquery-ui.js;(用于制作动画)
+
+4.插入jquery.fullpage.js;
+
+1     <link rel="stylesheet" href="jquery.fullPage.css">
+2     <script src="jquery-1.11.3.min.js"></script>
+3     <script src="jquery-ui.js"></script>
+4     <script src="jquery.fullPage.js"></script>
+HTML:
+
+如果你想定义一个不同的出发点，而不是一段或一部分的第一个幻灯片，只需添加active section，并放在你想加载幻灯片位置前。
+
+为了在一个幻灯片内进行扩展另外的横向幻灯片，每个幻灯片将定义一个div。
+
+复制代码
+ 1 <body>
+ 2     <div id="fullpage">
+ 3         <div class="section s1">
+ 4             <img src="img/bc8.jpg" alt="">
+ 5         </div>
+ 6         <div class="section s2">
+ 7             <img src="img/bc8.jpg" alt="">
+ 8         </div>
+ 9         <div class="section s3">
+10             <img src="img/bc8.jpg" alt="">
+11         </div>
+12         <div class="section s4">
+13             <img src="img/bc8.jpg" alt="">
+14         </div>
+15         <div class="section s5">
+16             <img src="img/bc8.jpg" alt="">
+17         </div>
+18     </div>
+19 </body>
+复制代码
+javaScript:
+
+复制代码
+1     <script>
+2         $(function(){
+3             $('#fullpage').fullpage({
+4                 navigation:'true'
+5             });
+6         });
+7     </script>
+复制代码
+配置表:
+
+1.选项
+
+选项	类型	默认值	说明
 verticalCentered	字符串	true	内容是否垂直居中
 resize	布尔值	false	字体是否随着窗口缩放而缩放
 slidesColor	函数	无	设置背景颜色
@@ -22,27 +77,36 @@ scrollOverflow	布尔值	false	内容超过满屏后是否显示滚动条
 css3	布尔值	false	是否使用 CSS3 transforms 滚动
 paddingTop	字符串	0	与顶部的距离
 paddingBottom	字符串	0	与底部距离
-fixedElements	字符串	无	
-normalScrollElements		无	
+fixedElements	字符串	无	 
+normalScrollElements	 	无	 
 keyboardScrolling	布尔值	true	是否使用键盘方向键导航
-touchSensitivity	整数	5	
+touchSensitivity	整数	5	 
 continuousVertical	布尔值	false	是否循环滚动，与 loopTop 及 loopBottom 不兼容
-animateAnchor	布尔值	true	
-normalScrollElementTouchThreshold	整数	5	
-2、方法
-moveSectionUp()	向上滚动
-moveSectionDown()	向下滚动
-moveTo(section, slide)	滚动到
-moveSlideRight()	slide 向右滚动
-moveSlideLeft()	slide 向左滚动
-setAutoScrolling()	设置页面滚动方式，设置为 true 时自动滚动
-setAllowScrolling()	添加或删除鼠标滚轮/触控板控制
-setKeyboardScrolling()	添加或删除键盘方向键控制
-setScrollingSpeed()	定义以毫秒为单位的滚动速度
+animateAnchor	布尔值	true	 
+normalScrollElementTouchThreshold	整数	5
+ 
+
+2.方法：
+
+moveSectionUp() 向上滚动
+moveSectionDown() 向下滚动
+moveTo(section, slide) 滚动到
+moveSlideRight() slide 向右滚动
+moveSlideLeft() slide 向左滚动
+setAutoScrolling() 设置页面滚动方式，设置为 true 时自动滚动
+setAllowScrolling() 添加或删除鼠标滚轮/触控板控制
+setKeyboardScrolling()添加或删除键盘方向键控制
+setScrollingSpeed() 定义以毫秒为单位的滚动速度
+ 
+
 3、回调函数
+
+ 
+
+名称	说明
 afterLoad	滚动到某一屏后的回调函数，接收 anchorLink 和 index 两个参数，anchorLink 是锚链接的名称，index 是序号，从1开始计算
-onLeave	滚动前的回调函数，接收 index、nextIndex 和 direction 3个参数：
-index 是离开的“页面”的序号，从1开始计算；
+onLeave	滚动前的回调函数，接收 index、nextIndex 和 direction 3个参数：index 是离开的“页面”的序号，从1开始计算；
+ 
 
 nextIndex 是滚动到的“页面”的序号，从1开始计算；
 
@@ -50,4 +114,4 @@ direction 判断往上滚动还是往下滚动，值是 up 或 down。
 
 afterRender	页面结构生成后的回调函数，或者说页面初始化完成后的回调函数
 afterSlideLoad	滚动到某一水平滑块后的回调函数，与 afterLoad 类似，接收 anchorLink、index、slideIndex、direction 4个参数
-onSlideLeave	某一水平滑块滚动前的回调函数，与 onLeave 类似，接收 anchorLink、index、slideIndex、direction 4个参数
+onSlideLeave	某一水平滑块滚动前的回调函数，与 onLeave 类似，接收 anchorLink、index、slideIndex、dir
